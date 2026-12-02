@@ -50,11 +50,12 @@ function celula(v) {
 
 export function csv(pacote, folhas) {
   const its = pacote.folha.itens;
-  const lin = [['Turma', 'Nº', 'Nome', 'Versão', ...its.map(i => `Q${i.n}`), 'Objetivas', 'Professor', 'Total', 'Pendências']];
+  const lin = [['Turma', 'Nº', 'Nome', 'Versão', ...its.map(i => `Q${i.n}`), 'Objetivas', 'Professor', 'Total', 'Pendências', 'Prova', 'Escola', 'Componente', 'Coluna']];
+  const d = pacote.destino || {};
   for (const f of ordenar(folhas)) {
     const c = corrigir(pacote, f);
     lin.push([f.turma, f.n, nomeDe(pacote, f), f.versao, ...its.map(i => c.itens[i.n] == null ? '' : fmt(c.itens[i.n])),
-      fmt(c.objetivas), fmt(c.professor), fmt(c.total), pendencias(pacote, f).join(' ')]);
+      fmt(c.objetivas), fmt(c.professor), fmt(c.total), pendencias(pacote, f).join(' '), pacote.prova, d.escola || '', d.componente || '', d.coluna || '']);
   }
   return '﻿' + lin.map(l => l.map(celula).join(';')).join('\r\n');
 }

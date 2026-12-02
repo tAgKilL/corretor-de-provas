@@ -169,8 +169,9 @@ export function lerFolha(img, pacote, jsQR) {
     const L = qr.location, n = Math.hypot(L.topRightCorner.x - L.topLeftCorner.x, L.topRightCorner.y - L.topLeftCorner.y);
     if (L.topRightCorner.x - L.topLeftCorner.x < n * 0.8) continue;        // QR deitado: rotação errada
     const s = qr.data.split('|');
-    if (s.length !== 5 || s[0] !== 'PAI1') return falha('O código da folha não é de uma prova deste sistema.');
+    if (s.length !== 5 || s[0] !== (pacote.qr_prefixo || 'PAI1')) return falha('O código da folha não é de uma prova deste sistema.');
     const id = { prova: s[1], turma: s[2], n: Number(s[3]), versao: s[4] };
+    if (id.n >= (pacote.avulso_a_partir ?? Infinity)) id.n = 0;            // folha avulsa: o app pergunta o número
     if (id.prova !== pacote.prova) return falha(`Esta folha é da prova ${id.prova}; a prova aberta é ${pacote.prova}.`);
     if (!pacote.versoes.includes(id.versao) || !pacote.turmas.includes(id.turma)) return falha('Turma ou versão desconhecida.');
     const respostas = {};

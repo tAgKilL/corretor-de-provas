@@ -44,3 +44,9 @@ test('pacote inválido', () => {
   assert.throws(() => validarPacote({ ...pacote, formato: 2 }), /formato/i);
   assert.equal(validarPacote(pacote), pacote);
 });
+test('CSV leva o destino na planilha', () => {
+  const p = { ...pacote, destino: { escola: 'exemplo', componente: 'Física', coluna: 'VA' } };
+  const l = csv(p, [folha(1)]).slice(1).split('\r\n').map(x => x.split(';'));
+  assert.deepEqual(l[0].slice(-4), ['Prova', 'Escola', 'Componente', 'Coluna']);
+  assert.deepEqual(l[1].slice(-4), ['DEMO-01', 'exemplo', 'Física', 'VA']);
+});

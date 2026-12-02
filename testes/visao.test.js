@@ -44,3 +44,14 @@ test('versão B', () => {
   assert.equal(r.qr.versao, 'B');
   for (let q = 1; q <= 10; q++) assert.equal(r.respostas[q].marca, pacote.gabarito.B[q]);
 });
+
+const outro = JSON.parse(readFileSync(new URL('pacote_outra_geometria.json', dir)));
+test('lê folha de outra geometria e prefixo de QR', () => {
+  const r = lerFolha(img('geometria'), outro, jsQR);
+  assert.equal(r.ok, true, r.motivo);
+  assert.deepEqual(r.qr, { prova: 'F0', turma: 'EMX', n: 3, versao: 'A' });
+  for (let q = 1; q <= 10; q++) assert.deepEqual(r.respostas[q], { marca: outro.gabarito.A[q], status: 'ok' });
+  for (let q = 11; q <= 18; q++) assert.deepEqual(r.respostas[q], { marca: '1', status: 'ok' });
+});
+test('folha avulsa pede o número', () => assert.equal(lerFolha(img('geometria_avulsa'), outro, jsQR).qr.n, 0));
+test('folha de outro prefixo é recusada', () => assert.match(lerFolha(img('geometria'), pacote, jsQR).motivo, /código da folha/));
