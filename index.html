@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; style-src 'self'; script-src 'self'; connect-src 'self'">
+<title>Corretor de Provas</title>
+<meta name="description" content="Corrige folhas-resposta pela câmera, sem internet. Os dados ficam no aparelho.">
+<meta name="theme-color" content="#14506b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/192.png">
+<link rel="apple-touch-icon" href="icones/180.png">
+<meta name="apple-mobile-web-app-title" content="Corretor">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><h1>Corretor de Provas</h1><p id="prova-atual">Nenhuma prova aberta</p></header>
+<nav aria-label="Seções">
+  <button data-tela="prova" aria-current="true">Prova</button>
+  <button data-tela="corrigir">Corrigir</button>
+  <button data-tela="notas">Notas</button>
+</nav>
+<main>
+  <section id="tela-prova">
+    <h2>Provas neste aparelho</h2>
+    <div id="lista-provas"></div>
+    <label class="botao principal">Abrir pacote da prova<input id="abrir-pacote" type="file" accept=".json,application/json" hidden></label>
+    <label class="botao">Restaurar cópia de segurança<input id="abrir-copia" type="file" accept=".json,application/json" hidden></label>
+    <button id="instalar" hidden>Instalar no aparelho</button>
+    <details><summary>Como instalar</summary>
+      <p><b>Android, Windows e Linux</b> (Chrome ou Edge): menu do navegador → Instalar aplicativo.</p>
+      <p><b>iPhone e iPad</b> (Safari): Compartilhar → Adicionar à Tela de Início.</p>
+    </details>
+    <p class="nota">Nomes e notas ficam só neste aparelho e as fotos não são guardadas. Exporte uma cópia ao terminar cada turma.</p>
+  </section>
+  <section id="tela-corrigir" hidden>
+    <h2>Corrigir folhas</h2>
+    <div class="linha">
+      <label class="botao principal">Fotografar<input id="camera" type="file" accept="image/*" capture="environment" hidden></label>
+      <label class="botao">Escolher fotos<input id="fotos" type="file" accept="image/*" multiple hidden></label>
+    </div>
+    <p class="nota">Enquadre a folha inteira, com os 4 quadrados pretos visíveis. Marque as bolhas do professor antes de fotografar.</p>
+    <p id="andamento" role="status"></p>
+    <div id="leituras"></div>
+  </section>
+  <section id="tela-notas" hidden>
+    <h2>Notas</h2>
+    <div id="tabela"></div>
+    <div class="linha">
+      <button id="exp-csv">Planilha (CSV)</button>
+      <button id="exp-rel">Relatório para a skill</button>
+      <button id="exp-copia">Cópia de segurança</button>
+    </div>
+    <details><summary>Anular questões</summary><div id="anular"></div></details>
+    <details><summary>Apagar</summary><button id="apagar" class="perigo">Apagar esta prova deste aparelho</button></details>
+  </section>
+</main>
+<dialog id="dialogo"><form method="dialog"><h3 id="dlg-titulo"></h3><div id="dlg-corpo"></div><div class="linha"><button value="nao">Cancelar</button><button value="sim" class="principal">Salvar</button></div></form></dialog>
+<script src="vendor/jsQR.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
